@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login Page</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+
+    <body>
+        <div class="login-container">
+
+            <form id="loginForm">
+                <label for="loginEmail">Enter your Email:</label>
+                <input type="text" id="loginEmail" required>
+                <br><br>
+
+                <label for="loginPassword">Enter Your Password:</label>
+                <input type="password" id="loginPassword" required>
+                <br><br>
+
+                <button id="loginBtn" type="submit">Login</button>
+
+                <br><br>
+                <a href="./signup.html">New User? SignUp</a>
+            </form>
+
+            <br>
+
+            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+
+            <form id="forgotPasswordForm" style="display: none;">
+                <h3>Forgot Password</h3>
+
+                <label for="forgotEmail">Enter your email:</label>
+                <input type="email" id="forgotEmail"
+                    placeholder="Enter your registered email" required>
+
+                <button type="submit">Submit</button>
+            </form>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <script src="./login.js"></script>
+    </body>
+</html>

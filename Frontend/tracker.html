@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./tracker.css">
+</head>
+
+<body>
+    <div class="header">
+        <h1>Expense Tracker</h1>
+        <p>Manage your expenses easily</p>
+        <button id="membershipPremium">Buy Premium Membership</button>
+    </div>
+
+    <div id="premiumMessage" style="display: none;">
+        <h2>You are a premium user now</h2>
+        <button id="leaderboardBtn">Check LeaderBoard</button>
+    </div>
+
+    <div id="leaderboardSection" style="display: none;">
+        <h2>Expense Leaderboard</h2>
+        <ol id="leaderboardList"></ol>
+    </div>
+  
+    <div class="dashboard">
+
+        <!-- Left Section -->
+        <div class="expense-form">
+
+            <h2>Add Expense</h2>
+
+            <form>
+                <label for="expenseAmount">Expense Amount</label>
+                <input type="number" id="expenseAmount" placeholder="Enter amount">
+
+                <label for="description">Description</label>
+                <input type="text" list="descriptionOptions" id="description"
+                    placeholder="Enter description">
+
+                <datalist id="descriptionOptions">
+                    <option value="Groceries">
+                    <option value="Utilities">
+                    <option value="Transportation">
+                    <option value="Entertainment">
+                    <option value="Food">
+                </datalist>
+
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Family">Family</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="note">Note:</label>
+                <input type="text" id="note" placeholder="Enter a note (optional)">
+            </form>
+
+            <button id="addExpense">Add Expense</button>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="expense-display">
+
+            <h2>Your Expenses</h2>
+
+            <ul id="expenseList"></ul>
+
+            <!-- Pagination -->
+            <div class="pagination">
+
+                <div class="rows-per-page">
+                    <label for="expensesPerPageSelect">Rows per page:</label>
+
+                    <select id="expensesPerPageSelect">
+                        <option value="5">5</option>
+                        <option value="8">8</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="25">25</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+
+                <span id="pageInfo">0-0 of 0</span>
+
+                <button id="prevPage" disabled>Previous</button>
+
+                <button id="nextPage" disabled>Next</button>
+
+            </div>
+            <p id="totalExpenses"></p>
+
+        </div>
+    </div>
+
+    <!-- Premium Expense Report -->
+    <div id="premiumReport" class="premium-report">
+
+        <div class="report-header">
+            <h2>Day to Day Expenses</h2>
+            <p>Your complete financial report</p>
+        </div>
+
+        <div id="reportLocked" class="report-locked" style="display: none;">
+            <h3>Premium Feature</h3>
+            <p>Upgrade to Premium to view your detailed expense report.</p>
+        </div>
+
+        <div id="reportContent">
+
+            <div class="report-year">
+                <h3 id="reportYear"></h3>
+                <p id="reportPeriodLabel"></p>
+            </div>
+
+            <div class="report-filters">
+                <select id="reportFilter">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                </select>
+
+                <input type="date" id="reportDate">
+            </div>
+
+            <div class="report-summary">
+                <div class="summary-card">
+                    <h4>Total Income</h4>
+                    <p id="totalIncome">₹0.00</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Total Expense</h4>
+                    <p id="totalExpense">₹0.00</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Savings</h4>
+                    <p id="totalSavings">₹0.00</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Transaction Report</h3>
+
+            <div class="table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Income</th>
+                            <th>Expense</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTableBody"></tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th colspan="3">Total</th>
+                            <th id="tableIncome">₹0.00</th>
+                            <th id="tableExpense">₹0.00</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <h3 class="section-title">Monthly Report</h3>
+
+            <div class="table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Income</th>
+                            <th>Expense</th>
+                            <th>Savings</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="monthlyReportBody"></tbody>
+                </table>
+            </div>
+
+            <div class="download-section">
+                <button id="downloadReport" disabled>
+                    Download Expense Report
+                </button>
+
+                <p id="downloadMessage"></p>
+
+                <button id="viewDownloadHistory" disabled>
+                    View Download History
+                </button>
+
+                <div id="downloadHistorySection" style="display: none;">
+                    <h3>Previous Downloads</h3>
+                    <ul id="downloadHistoryList"></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <script src="./tracker.js"></script>
+
+</body>
+</html>
