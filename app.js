@@ -51,3 +51,4 @@ db.sync()
             stack: error.stack
         });
     });
+    // Testing Jenkins automatic build
