@@ -4,7 +4,7 @@ const Password = document.getElementById('loginPassword');
 const forgotPasswordLink = document.getElementById('forgotPasswordLink');
 const forgotPasswordForm = document.getElementById('forgotPasswordForm');
 
-const API = 'http://localhost:3000/users/login';
+const API = 'http://13.234.75.89/users/login';
 
 const form = document.getElementById('loginForm');
 
@@ -49,7 +49,7 @@ forgotPasswordForm.addEventListener('submit', async (event) => {
 
     try {
         const response = await axios.post(
-            'http://localhost:3000/password/forgotpassword',
+            'http://13.234.75.89/password/forgotpassword',
             { email: email }
         );
 

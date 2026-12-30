@@ -1,4 +1,5 @@
 const { Sequelize } = require('sequelize');
+const fs = require('fs');
 
 const sequelize = new Sequelize(
     process.env.DB_NAME,
@@ -7,17 +8,14 @@ const sequelize = new Sequelize(
     {
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT),
-        dialect: 'mysql'
+        dialect: 'mysql',
+        dialectOptions: {
+            ssl: {
+                ca: fs.readFileSync(__dirname + '/../global-bundle.pem'),
+                rejectUnauthorized: true
+            }
+        }
     }
 );
-
-(async() => {
-    try {
-        await sequelize.authenticate();
-        console.log("connected to the database");
-    } catch (error) {
-        console.log(error)
-    }
-})()
 
 module.exports = sequelize;

@@ -5,8 +5,10 @@ const logger = require('./utils/logger');
 
 const express = require('express');
 const app = express();
+const path = require('path');
 
 const cors = require('cors');
+app.use(express.static(path.join(__dirname, 'Frontend')));
 const db = require('./utils/db-connection');
 
 const signupRouter = require('./router/userRouter');

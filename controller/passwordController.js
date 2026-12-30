@@ -37,7 +37,7 @@ const forgotPassword = async (req, res) => {
         });
 
         // Generate reset URL
-        const resetUrl = `http://localhost:3000/password/resetpassword/${requestId}`;
+        const resetUrl = `http://13.234.75.89/password/resetpassword/${requestId}`;
 
         // Send reset link through email
         await sendEmail(user.email, resetUrl);

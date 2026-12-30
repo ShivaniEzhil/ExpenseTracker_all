@@ -69,7 +69,7 @@ descriptionInput.addEventListener('change', async () => {
     }
 
     try {
-        const response = await axios.post('http://localhost:3000/ai/suggest-category',
+        const response = await axios.post('http://13.234.75.89/ai/suggest-category',
             {
                 description: description
             }
@@ -87,7 +87,7 @@ descriptionInput.addEventListener('change', async () => {
     }
 });
 
-const API = "http://localhost:3000/expenses";
+const API = "http://13.234.75.89/expenses";
 
 let expenses = [];
 let editExpenseId = null;
@@ -101,7 +101,7 @@ if (!token) {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 }
 
-const ORDER_API = 'http://localhost:3000/orders/create-order';
+const ORDER_API = 'http://13.234.75.89/orders/create-order';
 
 async function displayExpenses() {
     try {
@@ -307,7 +307,7 @@ membershipPremium.addEventListener('click', async () => {
 async function verifyOrder(orderId) {
     try {
         const response = await axios.post(
-            'http://localhost:3000/orders/verify-payment',
+            'http://13.234.75.89/orders/verify-payment',
             { orderId }
         );
 
@@ -342,7 +342,7 @@ async function verifyPayment() {
 
     try {
         const response = await axios.post(
-            'http://localhost:3000/orders/verify-payment',
+            'http://13.234.75.89/orders/verify-payment',
             { orderId }
         );
 
@@ -383,7 +383,7 @@ window.addEventListener('pageshow', verifyPayment);
 
 async function checkPremiumStatus() {
     try {
-        const response = await axios.get('http://localhost:3000/users/profile');
+        const response = await axios.get('http://13.234.75.89/users/profile');
 
         isPremiumUser = response.data.user.isPremium;
 
@@ -429,7 +429,7 @@ checkPremiumStatus();
 
 leaderboardBtn.addEventListener('click', async()=>{
     try {
-        const response = await axios.get('http://localhost:3000/premium/showleaderboard');
+        const response = await axios.get('http://13.234.75.89/premium/showleaderboard');
 
         const leaderboard = response.data.leaderboard;
         leaderboardList.innerHTML = '';
@@ -694,7 +694,7 @@ downloadReport.addEventListener('click', async () => {
         downloadReport.disabled = true;
         downloadMessage.textContent = 'Generating your expense report...';
 
-        const response = await axios.get('http://localhost:3000/download');
+        const response = await axios.get('http://13.234.75.89/download');
 
         const fileUrl = response.data.fileUrl;
 
@@ -724,7 +724,7 @@ downloadReport.addEventListener('click', async () => {
 viewDownloadHistory.addEventListener('click', async () => {
     try {
         const response = await axios.get(
-            'http://localhost:3000/download/history'
+            'http://13.234.75.89/download/history'
         );
 
         const history = response.data.history;

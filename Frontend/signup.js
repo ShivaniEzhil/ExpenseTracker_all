@@ -2,7 +2,7 @@ const Name = document.getElementById('username');
 const Email = document.getElementById('email');
 const Password = document.getElementById('password');
 
-API = 'http://localhost:3000/users/signup';
+API = 'http://13.234.75.89/users/signup';
 
 const form = document.getElementById('signUpForm');
 form.addEventListener('submit', async (event)=>{
